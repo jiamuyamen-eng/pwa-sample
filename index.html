@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>かんたんPWA</title>
+
+  <!-- PWA設定 -->
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      margin-top: 100px;
+    }
+    button {
+      font-size: 20px;
+      padding: 10px 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>PWAれい</h1>
+  <p id="count">0</p>
+  <button onclick="plus()">＋1</button>
+
+  <script>
+    let c = 0;
+    function plus() {
+      c++;
+      document.getElementById("count").textContent = c;
+    }
+
+    // Service Worker登録
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js");
+    }
+  </script>
+
+</body>
+</html>
